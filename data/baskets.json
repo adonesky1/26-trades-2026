@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "title": "26 Trades for 2026 \u2014 Conviction Tracker",
+    "description": "Thematic basket tracker with macro conviction analysis. Based on Citrini's framework, adapted for capex supercycle thesis.",
+    "author": "Alex",
+    "lastUpdated": "2026-02-26",
+    "framework": "The world is shifting from a liquidity/financialization regime to a physical-constraint/capex regime. Winners own electricity, copper, grid, cooling, and defense production."
+  },
+  "checkIns": [
+    {
+      "date": "2026-02-26",
+      "title": "Initial Assessment \u2014 VST Reports, Capex Confirmed",
+      "macroSnapshot": {
+        "spx": "Flat YTD. CAPE >40. International outperforming US.",
+        "fed": "On hold H1 2026. PCE 2.9%. 2 cuts priced.",
+        "hyperscalerCapex": "$630-700B projected (nearly 2x 2025). All supply-constrained.",
+        "tariffs": "Supreme Court struck tariff rationale. Admin using alt tools. ~17.5% trade-weighted.",
+        "risks": "CAPE >40 historically = -30% over 3yr. Midterm year. AI ROI scrutiny. Second inflation wave."
+      },
+      "keyEvents": [
+        "VST Q4 FY2025: EBITDA $5,912M. 2026 guide $6.8-7.6B EBITDA, $3.9-4.7B FCF. Cogentrix 5,500MW acq. Meta 20yr PPA 2,600MW nuclear. $2.25B notes issued.",
+        "VRT Q4 blowout: 22.7% rev growth, $15B backlog (2x YoY), 2.9x book-to-bill. Guides $6.02 EPS (+43%), $13.5B rev (+28%). Stock $262, new ATH.",
+        "PWR record Q4: $7.84B rev, $3.16 adj EPS (8% beat). Record $44B backlog. 2026 guide $33.25-33.75B rev, $12.65-13.35 EPS. Investing $500-700M in transformer mfg.",
+        "RTX Pentagon deal: 7yr frameworks for 5 munitions \u2014 Tomahawk to >1,000/yr (16x current), AMRAAM to 1,900+, SM-6 to 500+ (4x). Wolfe est $7-8B incremental revenue.",
+        "Trump proposed $1.5T annual defense budget by 2027. NATO allies commit to 3.5% GDP spending by 2035.",
+        "FCX: Grasberg life-of-resource extension signed Feb 18. Copper COMEX $5.65-5.77, LME $12,000/ton. Q4 EPS beat 68%. Stock near ATH $69.75.",
+        "Hyperscaler capex: AMZN $200B, GOOG $175-185B, META $115-135B, MSFT $110-120B. Total $630-700B (~2x 2025).",
+        "S&P 500 flat YTD. CAPE >40. Fed on hold. PCE 2.9%. Inflation sticky. 2 cuts priced for 2026."
+      ],
+      "convictionChanges": [
+        {
+          "basket": "defense",
+          "direction": "up",
+          "note": "Budget proposal + RTX munitions deal. Thesis accelerating."
+        },
+        {
+          "basket": "power",
+          "direction": "neutral",
+          "note": "VST guide solid but stock still digesting 2025 rerate. Buy on pullback."
+        },
+        {
+          "basket": "ai_infra",
+          "direction": "up",
+          "note": "VRT book-to-bill 2.9x. Capex confirmation removes demand uncertainty."
+        },
+        {
+          "basket": "copper",
+          "direction": "neutral",
+          "note": "Thesis perfect, price extended. Wait for entry."
+        }
+      ]
+    }
+  ],
+  "baskets": [
+    {
+      "id": "defense",
+      "name": "Re-armament / Defense Supercycle",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "conviction": 5,
+      "targetWeight": 15,
+      "cyclePosition": "early-to-mid",
+      "thesis": "Multi-year global capex cycle driven by NATO 2%+ spending, munitions shortages, drone warfare, and missile defense demand. Trump $1.5T budget proposal. This is secular, not cyclical.",
+      "thesisValidators": [
+        "Munitions restocking becomes 5-10 year program",
+        "Europe keeps spending above 2% GDP",
+        "Indo-Pacific tensions persist",
+        "US defense budget continues climbing"
+      ],
+      "thesisInvalidators": [
+        "Rapid peace dividend / de-escalation",
+        "Deep budget cuts (low probability)",
+        "Defense multiple compression from earnings miss"
+      ],
+      "tickers": [
+        {
+          "symbol": "RTX",
+          "name": "RTX Corp",
+          "role": "Missile backlog + air defense + commercial aftermarket",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 198.2
+            }
+          ],
+          "keyMetrics": {
+            "backlog": "$251B (record)",
+            "bookToBill": "2.27x (Raytheon)",
+            "guidance2026": "$92-93B revenue, $6.60-6.80 EPS",
+            "pentagonDeal": "5 munitions, 7yr frameworks: Tomahawk >1000/yr (16x), AMRAAM >=1900/yr, SM-6 >500 (4x)",
+            "incrementalRevenue": "$7-8B (Wolfe Research est)",
+            "capex2026": "$3.1B (up from $2.6B)",
+            "rdSpend": "$10.5B total capex+R&D for 2026",
+            "munitionsGrowth": "2-4x existing rates on 5 weapon systems",
+            "ytd": "+10%"
+          }
+        },
+        {
+          "symbol": "LMT",
+          "name": "Lockheed Martin",
+          "role": "F-35 + missile systems + hypersonics",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 664.43
+            }
+          ],
+          "keyMetrics": {
+            "backlog": "$194B",
+            "f35Deliveries": "1,293 total, 368 in backlog",
+            "epsGrowth2026": "+29% expected"
+          }
+        },
+        {
+          "symbol": "KTOS",
+          "name": "Kratos Defense",
+          "role": "Low-cost drones = modern warfare shift",
+          "conviction": "speculative-high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 90.76
+            }
+          ],
+          "keyMetrics": {
+            "1yrReturn": "+263%",
+            "epsGrowth2026": "+33%",
+            "epsGrowth2027": "+48%",
+            "priceSales": "9.35x (expensive)"
+          }
+        },
+        {
+          "symbol": "XAR",
+          "name": "SPDR Aero & Defense ETF",
+          "role": "Equal-weight broad defense exposure",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 282.91
+            }
+          ],
+          "keyMetrics": {
+            "aum": "$5.8B",
+            "morningstar": "5-star",
+            "ytd": "+8%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "name": "Power / Electricity Scarcity",
+      "emoji": "\u26a1",
+      "conviction": 5,
+      "targetWeight": 12,
+      "cyclePosition": "mid",
+      "thesis": "AI data centers + electrification = structural power shortage. Grid is THE bottleneck. Nuclear renaissance. Power prices rise structurally.",
+      "thesisValidators": [
+        "Power prices rise structurally",
+        "Hyperscalers lock long-term supply (confirmed: Meta-VST 20yr PPA)",
+        "Grid capex explodes (confirmed: PWR $44B backlog)"
+      ],
+      "thesisInvalidators": [
+        "Hyperscaler capex cuts",
+        "Power demand forecast revisions DOWN",
+        "Trump admin forces lower electricity prices"
+      ],
+      "tickers": [
+        {
+          "symbol": "VST",
+          "name": "Vistra",
+          "role": "Merchant power pricing leverage + nuclear fleet",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 175.36
+            }
+          ],
+          "keyMetrics": {
+            "fy2025EBITDA": "$5,912M",
+            "guide2026EBITDA": "$6.8-7.6B",
+            "guide2026FCF": "$3.9-4.7B",
+            "metaDeal": "20yr PPA, 2,600MW nuclear (signed Feb 2026)",
+            "cogentrix": "Acquiring 5,500MW gas for ~$4B net",
+            "fwdPE": "~16x",
+            "hedged2026": "96%",
+            "winterStormFern": "Strong fleet performance",
+            "debtFinancing": "$2.25B senior secured notes issued Jan 2026",
+            "ytd": "-17%",
+            "note": "Q4 reported today Feb 26. FY Net Income $944M (incl $808M unrealized hedge loss). 52-wk low $90.51, high $219.82."
+          }
+        },
+        {
+          "symbol": "CEG",
+          "name": "Constellation Energy",
+          "role": "Nuclear baseload scarcity premium",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 297.48
+            }
+          ],
+          "keyMetrics": {
+            "calpineAcquisition": "$16.4B closed",
+            "nuclearCapacity": "31,676 MW (largest US fleet)",
+            "epsGrowth2026": "+18.8%",
+            "ytd": "-10%"
+          }
+        },
+        {
+          "symbol": "PWR",
+          "name": "Quanta Services",
+          "role": "Grid buildout toll collector",
+          "conviction": "very-high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 554.27
+            }
+          ],
+          "keyMetrics": {
+            "backlog": "$44B (record, +27.5% YoY)",
+            "fy2025Revenue": "$28.48B (+20% YoY)",
+            "fy2025AdjEPS": "$10.75 (+20% YoY)",
+            "fy2025FCF": "$1.7B (company record)",
+            "guide2026Revenue": "$33.25-33.75B",
+            "guide2026AdjEPS": "$12.65-13.35 (+20%+ growth)",
+            "guide2026FCF": "$1.55-2.05B",
+            "q4EPSBeat": "$3.16 vs $2.92 est (8.2% beat)",
+            "workforce": "~69,500 (+11,100 in 2025)",
+            "transformerInvestment": "$500-700M over several years",
+            "dataCenterShare": "~10% of business (fastest growing)",
+            "ytd": "+45%",
+            "note": "Consensus PT $517 vs $554 current. 9 consecutive years of record adj EPS. Backlog visibility to 2032."
+          }
+        },
+        {
+          "symbol": "ETN",
+          "name": "Eaton",
+          "role": "Electrical equipment for data centers",
+          "conviction": "medium-high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 380.45
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+5%",
+            "note": "2026 guidance came in light, causing volatility"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_infra",
+      "name": "AI Physical Infrastructure",
+      "emoji": "\ud83e\udde0",
+      "conviction": 4,
+      "targetWeight": 10,
+      "cyclePosition": "mid",
+      "thesis": "Durable profits in cooling, power, networking, interconnects, memory. The physical layer, not software hype. $450B+ in AI-specific infra spend in 2026.",
+      "thesisValidators": [
+        "Hyperscaler capex continues accelerating (CONFIRMED: $630-700B)",
+        "Book-to-bill ratios stay above 2x (CONFIRMED: VRT 2.9x)",
+        "GPU density increases cooling demand"
+      ],
+      "thesisInvalidators": [
+        "Jensen Huang 'chips reduce cooling needs' narrative",
+        "Hyperscaler capex cuts or guidance reduction",
+        "AI ROI scrutiny causes pullback in orders"
+      ],
+      "tickers": [
+        {
+          "symbol": "VRT",
+          "name": "Vertiv",
+          "role": "Data-center cooling & power distribution",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 262.19
+            }
+          ],
+          "keyMetrics": {
+            "q4RevGrowth": "+22.7% YoY",
+            "q4Revenue": "$2.88B",
+            "q4AdjEPS": "$1.14 (+37% YoY)",
+            "backlog": "$15B (doubled YoY)",
+            "bookToBill": "2.9x",
+            "guide2026EPS": "$6.02 (+43% increase)",
+            "guide2026Revenue": "$13.5B (+28% organic growth)",
+            "newProducts": "OneCore and SmartRun launched",
+            "hutCollaboration": "Partnership with Hut 8 Corp",
+            "allTimeHigh": "$264.86 (today)",
+            "marketCap": "$100B+",
+            "ytd": "+35%",
+            "note": "Chairman Dave Cote: \"We ain't done yet.\" Next earnings Apr 29. Analyst consensus Strong Buy, avg PT $279."
+          }
+        },
+        {
+          "symbol": "ANET",
+          "name": "Arista Networks",
+          "role": "AI networking spine",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 138.95
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "-5%",
+            "metaRevShare": "~16% of 2025 revenue",
+            "needhamPT": "$185",
+            "note": "Pullback on Nvidia-Meta networking deal fears (analyst says overblown)"
+          }
+        },
+        {
+          "symbol": "CLS",
+          "name": "Celestica",
+          "role": "AI hardware manufacturing torque",
+          "conviction": "medium",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": null
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+15%",
+            "note": "Smaller position, higher torque"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "name": "Critical Materials / Copper",
+      "emoji": "\ud83e\udea8",
+      "conviction": 4,
+      "targetWeight": 10,
+      "cyclePosition": "late-rerate",
+      "thesis": "Copper = electrification bottleneck. Demand doubles by 2040. No new major mines for years. Supply response takes a decade. Uranium for nuclear renaissance.",
+      "thesisValidators": [
+        "Copper demand doubles by 2040 (AI, EVs, electrification)",
+        "No major new mines coming online",
+        "US designates copper as critical mineral (possible)"
+      ],
+      "thesisInvalidators": [
+        "China hard landing collapses copper demand",
+        "Rapid substitution / alternative materials",
+        "New supply comes online faster than expected"
+      ],
+      "tickers": [
+        {
+          "symbol": "FCX",
+          "name": "Freeport-McMoRan",
+          "role": "Copper = electrification bottleneck",
+          "conviction": "high-thesis-wait-on-entry",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 68.84
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+34%",
+            "ath": "$69.75",
+            "copperCOMEX": "$5.65-5.77/lb",
+            "copperLME": "$12,000/ton (near ATH)",
+            "q4EPS": "$0.47 (67.9% beat vs $0.28 est)",
+            "q4Revenue": "$5.63B (+6.6% beat)",
+            "fy2025EBITDA": "~$10B",
+            "guide2026EBITDA": "$11-19B range (copper price dependent)",
+            "grasberg": "Life-of-resource extension signed Feb 18. Restart H2 2026, 85% by year-end.",
+            "bagdadExpansion": "Investment decision mid-2026",
+            "leachingTech": "New tech could add ~140kt at low capex",
+            "shareholder Returns": "$5.7B returned in dividends + buybacks",
+            "morningstarPremium": "51% above fair value",
+            "insiderSelling": "CAO sold 29,654 shares at ~$63",
+            "note": "Copper demand projected to double by 2040. CEO Quirk: copper critical for AI/electrification. Analysts avg Strong Buy."
+          }
+        },
+        {
+          "symbol": "CCJ",
+          "name": "Cameco",
+          "role": "Uranium + Westinghouse nuclear value chain",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 121.08
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+30%",
+            "westinghouseStake": "49%",
+            "epsGrowth2026": "+47%",
+            "analystConsensus": "Strong Buy, PT $124",
+            "q4EPSBeat": "$0.36 vs $0.29 consensus",
+            "note": "Nuclear renaissance + AI power demand. Westinghouse diversifies beyond pure uranium."
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy \u2014 Supply Constraint",
+      "emoji": "\ud83d\udee2\ufe0f",
+      "conviction": 3,
+      "targetWeight": 5,
+      "cyclePosition": "late-rotation",
+      "thesis": "Underinvestment = structurally tight oil & gas supply. Capital discipline. Geopolitical option value. Dividend yield floor.",
+      "thesisValidators": [
+        "Oil prices firm on supply constraints",
+        "OPEC+ maintains discipline",
+        "Geopolitical supply disruptions"
+      ],
+      "thesisInvalidators": [
+        "Deep global recession",
+        "Oil oversupply accelerates",
+        "Structural demand destruction from electrification"
+      ],
+      "tickers": [
+        {
+          "symbol": "XLE",
+          "name": "Energy Select Sector SPDR",
+          "role": "Broad energy exposure with dividend yield",
+          "conviction": "medium",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": 55.01
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+16%",
+            "52wkHigh": "$55.93",
+            "dividendYield": "2.71%",
+            "pe": "18.82",
+            "note": "Beating bearish consensus. Contrarian opportunity."
+          }
+        }
+      ]
+    },
+    {
+      "id": "industrial",
+      "name": "Industrial Reshoring / Capex",
+      "emoji": "\ud83e\uddf1",
+      "conviction": 4,
+      "targetWeight": 8,
+      "cyclePosition": "mid",
+      "thesis": "US industrial policy + supply-chain security = domestic manufacturing buildout. OBBBA adds 1.6%+ to GDP.",
+      "thesisValidators": [
+        "OBBBA fiscal stimulus kicks in",
+        "Data center construction boom (verified)",
+        "Reshoring trend accelerates"
+      ],
+      "thesisInvalidators": [
+        "Tariff uncertainty freezes investment",
+        "Labor market deterioration",
+        "Construction slowdown"
+      ],
+      "tickers": [
+        {
+          "symbol": "CAT",
+          "name": "Caterpillar",
+          "role": "Megaproject earthmoving",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": null
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+15%"
+          }
+        },
+        {
+          "symbol": "URI",
+          "name": "United Rentals",
+          "role": "Pick-and-shovel for capex cycle",
+          "conviction": "high",
+          "priceEntries": [
+            {
+              "date": "2026-02-26",
+              "price": null
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "+10%"
+          }
+        }
+      ]
+    }
+  ],
+  "allocation": {
+    "tier1_core": {
+      "weight": 45,
+      "baskets": [
+        "defense",
+        "power",
+        "ai_infra",
+        "copper"
+      ]
+    },
+    "tier2_rotation": {
+      "weight": 20,
+      "baskets": [
+        "power_gen_pullback",
+        "industrial"
+      ]
+    },
+    "tier3_convex": {
+      "weight": 10,
+      "baskets": [
+        "uranium",
+        "energy"
+      ]
+    },
+    "tier4_dryPowder": {
+      "weight": 25,
+      "note": "Short-duration Treasuries / money market. Strategic \u2014 deploy on 15-20% pullbacks."
+    },
+    "killSwitches": [
+      "Any hyperscaler cuts or flattens capex guidance",
+      "Copper breaks below $4.50/lb",
+      "Defense budget actually gets cut",
+      "10Y Treasury spikes above 5.5%",
+      "VRT book-to-bill drops below 1.5x"
+    ]
+  }
+}
