@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>26 Trades for 2026 — Conviction Tracker</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0b0d;
+      --bg-secondary: #111318;
+      --bg-tertiary: #1a1d24;
+      --border: #2a2d35;
+      --border-bright: #3a3d45;
+      --text-primary: #e8eaed;
+      --text-secondary: #9aa0a9;
+      --text-muted: #6b7280;
+      --accent-gold: #f0b429;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+      --accent-blue: #60a5fa;
+      --accent-purple: #a78bfa;
+      --accent-orange: #fb923c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .header {
+      padding: 40px 0 30px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #0f1015 0%, var(--bg-primary) 100%);
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .header .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .header .framework {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      gap: 4px;
+      padding: 16px 0 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-primary);
+      z-index: 100;
+    }
+    .nav button {
+      padding: 10px 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav button:hover { color: var(--text-secondary); }
+    .nav button.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--border-bright); }
+    .card-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .card-body { padding: 0 20px 20px; }
+
+    /* Conviction */
+    .stars { color: var(--accent-gold); letter-spacing: 2px; font-size: 16px; }
+    .stars .empty { color: var(--border-bright); }
+
+    /* Status badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-green { background: #0d3320; color: #34d399; }
+    .badge-yellow { background: #332d0d; color: #fbbf24; }
+    .badge-red { background: #330d0d; color: #f87171; }
+    .badge-blue { background: #0d1a33; color: #60a5fa; }
+
+    /* Ticker rows */
+    .ticker-row {
+      display: grid;
+      grid-template-columns: 70px 60px 1fr;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1f222a;
+      align-items: start;
+      font-size: 13px;
+    }
+    .ticker-row:last-child { border-bottom: none; }
+    .ticker-symbol {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* Bull/Bear split */
+    .bull-bear {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .bull-side, .bear-side {
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .bull-side { border-right: 1px solid var(--border); }
+
+    /* Recommendation */
+    .rec-box {
+      padding: 16px 20px;
+      background: var(--bg-tertiary);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Check-in timeline */
+    .checkin {
+      padding: 20px;
+      border-left: 3px solid var(--accent-gold);
+      margin-left: 12px;
+      position: relative;
+    }
+    .checkin::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      position: absolute;
+      left: -8px;
+      top: 24px;
+    }
+    .checkin-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    /* Allocation bars */
+    .alloc-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg-tertiary);
+      overflow: hidden;
+      margin: 4px 0;
+    }
+    .alloc-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+
+    /* Kill switch */
+    .kill-switch {
+      padding: 12px 16px;
+      border: 1px solid #4a1a1a;
+      border-radius: 6px;
+      background: #1a0d0d;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--accent-red);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .bull-bear { grid-template-columns: 1fr; }
+      .bull-side { border-right: none; border-bottom: 1px solid var(--border); }
+      .ticker-row { grid-template-columns: 60px 50px 1fr; gap: 8px; }
+      .header h1 { font-size: 22px; }
+    }
+
+    /* Scroll animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 0.4s ease forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // ============================================================
+    // DATA — Edit this section during check-ins
+    // ============================================================
+    const DATA = __BASKET_DATA__;
+
+    // ============================================================
+    // COMPONENTS
+    // ============================================================
+    const { useState, useEffect } = React;
+
+    function Stars({ level }) {
+      return (
+        <span className="stars">
+          {'★'.repeat(level)}<span className="empty">{'★'.repeat(5 - level)}</span>
+        </span>
+      );
+    }
+
+    function Badge({ type, children }) {
+      const cls = { green: 'badge-green', yellow: 'badge-yellow', red: 'badge-red', blue: 'badge-blue' };
+      return <span className={`badge ${cls[type] || 'badge-blue'}`}>{children}</span>;
+    }
+
+    function ytdBadge(status) {
+      const map = {
+        very_strong: ['green', '🔥 VERY STRONG'],
+        strong: ['green', '📈 STRONG'],
+        mixed: ['yellow', '↔️ MIXED'],
+        improving: ['blue', '📊 IMPROVING'],
+        weak: ['red', '📉 WEAK'],
+      };
+      const [type, label] = map[status] || ['blue', status];
+      return <Badge type={type}>{label}</Badge>;
+    }
+
+    function getYtdStatus(basket) {
+      // Derive from tickers
+      const ytds = basket.tickers.map(t => {
+        const ytd = t.keyMetrics?.ytd;
+        if (!ytd) return 0;
+        return parseInt(ytd.replace(/[^-\d]/g, '')) || 0;
+      });
+      const avg = ytds.reduce((a, b) => a + b, 0) / ytds.length;
+      if (avg > 25) return 'very_strong';
+      if (avg > 10) return 'strong';
+      if (avg > 0) return 'improving';
+      if (avg > -10) return 'mixed';
+      return 'weak';
+    }
+
+    // Bull/bear text for each basket
+    const ANALYSIS = {
+      defense: {
+        bull: "Trump proposed $1.5T annual defense budget by 2027. RTX signed 7-year Pentagon framework for 5 munitions — Tomahawk production going from ~60/yr to >1,000 (16x), AMRAAM to 1,900+, SM-6 quadrupling to 500+. Wolfe Research estimates $7-8B incremental Raytheon revenue (+25% vs run-rate). Record backlogs: RTX $251B, LMT $194B. NATO allies committing to 3.5% GDP by 2035. RTX investing $3.1B capex in 2026 (+20%). KTOS drones thesis confirmed by modern warfare.",
+        bear: "KTOS at 9.35x P/S prices enormous growth. Trump exec order threatened to bar defense dividends/buybacks if firms don't invest — political risk remains. RTX deal requires flawless execution on 2-4x production ramp. Fixed-price contract margin pressure possible. Any peace narrative compresses multiples.",
+        rec: "STRONGEST conviction basket. RTX Pentagon deal is transformational — shifts narrative from steady-state contractor to growth-critical infrastructure. $7-8B incremental revenue locked. XAR for equal-weight small/mid. KTOS high-conviction but add on dips only. Size: 15%. RTX is core holding."
+      },
+      power: {
+        bull: "VST reported today: FY2025 EBITDA $5,912M, guides 2026 $6.8-7.6B. Signed Meta 20yr PPA for 2,600MW nuclear. Acquiring Cogentrix 5,500MW gas for ~$4B. PWR just reported record $44B backlog (+27.5% YoY), 2026 guide $33.25-33.75B revenue (+20%+ EPS growth). PWR investing $500-700M in transformer manufacturing. Data centers now 10% of PWR's business and fastest-growing. Grid is THE bottleneck — Microsoft $80B Azure backlog unfilled.",
+        bear: "VST down 17% YTD digesting 2025 rerate. $808M unrealized hedge losses create volatility. PWR trading above $554 vs $517 consensus PT — extended. Trump admin floated forcing lower electricity prices. Any hyperscaler capex slowdown crushes group. PWR workforce grew 11,100 in 2025 — margin pressure from scaling.",
+        rec: "PWR is the clear winner — 9 consecutive years of record adj EPS, $44B backlog with visibility to 2032, investing in vertical supply chain. VST Q4 results today confirm solid foundation at 16x fwd PE — BUY on 15-20% pullbacks from here. Size: 12%."
+      },
+      ai_infra: {
+        bull: "VRT smashed Q4: 22.7% rev growth, $15B backlog (doubled YoY), 2.9x book-to-bill. Guides 2026 EPS $6.02 (+43%), revenue $13.5B (+28% organic). Chairman: 'We ain't done yet.' Market cap crossed $100B. New ATH $264.86 today. Launched OneCore and SmartRun platforms. Hyperscaler capex $630-700B confirmed. ANET pullback on overblown Nvidia-Meta fears.",
+        bear: "VRT now at 74x trailing PE and $100B+ market cap — any execution stumble gets punished 20%+. Jensen Huang's 'chips reduce cooling' narrative resurfaces periodically. Amazon FCF going negative on capex. VRT 52-wk range $53.60-$264.86 shows extreme volatility. Consensus PT $263 — stock already there.",
+        rec: "VRT is magnificent but fully priced at $262 vs $263 consensus PT. Buy ONLY on 15%+ pullbacks. ANET -5% YTD is better risk/reward — networking position durable per Needham ($185 PT). CLS for higher torque at smaller size. Size: 10%. Trim VRT if no pullback by Q1 earnings."
+      },
+      copper: {
+        bull: "Copper COMEX $5.65-5.77, LME $12,000/ton — both near ATH. FCX secured Grasberg life-of-resource extension (Feb 18) — removes biggest long-term risk. Q4 EPS beat 68%. CEO Quirk: copper demand doubles by 2040 (AI, EVs, electrification). New leaching tech could add ~140kt at low capex. Bagdad expansion decision mid-2026. COMEX/LME spread narrowing = real demand, not tariff hedging.",
+        bear: "FCX at 51% Morningstar premium. Insiders selling (CAO dumped 28% of position at $63). Grasberg still offline until H2 2026 — only 85% by year-end. Seeking Alpha calls FCX overvalued even at current copper prices (8% FCF yield at $5.50 copper, drops to 3% at $4.00). China hard landing = copper collapse.",
+        rec: "Thesis is perfect — Grasberg extension was the last missing piece. But FCX near $69 ATH is EXPENSIVE. Wait for pullback to low-$50s range. CCJ better risk/reward: +47% EPS growth expected, Westinghouse stake diversifies. Size: 10% but deploy on weakness only."
+      },
+      energy: {
+        bull: "XLE YTD +16% beating bearish consensus. Capital discipline = cash returns, not overinvestment. OPEC+ maintaining discipline. Geopolitical supply disruption risk elevated (Iran tensions, Middle East). Dividend yield ~2.7% provides floor.",
+        bear: "EIA projecting oil surplus. Sector underperformed 3 of last 4 years. Structural demand shift from electrification. XOM/CVX 48% of XLE concentration. Oil fundamentals remain challenging long-term.",
+        rec: "CONTRARIAN — consensus bearishness entering 2026 was wrong (+16% YTD). Use as portfolio diversifier and geopolitical hedge, not core conviction. Size: 5%. Trim if oil breaks below $65."
+      },
+      industrial: {
+        bull: "OBBBA projected +1.6% GDP in 2026. Data center construction boom = real industrial demand. PWR investing $500-700M in transformer manufacturing — supply chain constraints benefit CAT/URI. Reshoring is secular. Schwab rates Industrials Outperform. Multi-decade infrastructure transformation underway.",
+        bear: "Tariff uncertainty could freeze investment decisions. Labor market slowing. CAT tied to China mining/construction cycle. Valuations stretched after 2025. No major 765kV transmission projects in 2026 per PWR — could limit some industrial demand.",
+        rec: "High-conviction secondary play overlapping AI/power infrastructure. URI and CAT directly benefit from data center + grid construction wave. PWR's backlog visibility confirms multi-year demand. Size: 8%. Steady compounders, less volatile than pure AI plays."
+      }
+    };
+
+    function BasketCard({ basket, isExpanded, onToggle }) {
+      const analysis = ANALYSIS[basket.id] || {};
+      const status = getYtdStatus(basket);
+
+      return (
+        <div className="card fade-in" style={{ animationDelay: '0.05s' }}>
+          <div className="card-header" onClick={onToggle}>
+            <div>
+              <div style={{ fontSize: 17, fontWeight: 700 }}>
+                {basket.emoji} {basket.name}
+              </div>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 6 }}>
+                <Stars level={basket.conviction} />
+                {ytdBadge(status)}
+                <span style={{ fontSize: 11, color: 'var(--text-muted)' }} className="mono">
+                  {basket.cyclePosition}
+                </span>
+              </div>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: 13, color: 'var(--accent-gold)' }} className="mono">{basket.targetWeight}%</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>target</div>
+            </div>
+          </div>
+
+          {isExpanded && (
+            <>
+              <div className="card-body">
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 16, lineHeight: 1.7 }}>
+                  {basket.thesis}
+                </div>
+
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600, marginBottom: 8, letterSpacing: '0.5px' }}>
+                  Tickers
+                </div>
+                {basket.tickers.map(t => (
+                  <div className="ticker-row" key={t.symbol}>
+                    <span className="ticker-symbol">{t.symbol}</span>
+                    <span style={{ color: 'var(--text-muted)', fontSize: 12 }} className="mono">
+                      {t.keyMetrics?.ytd || '—'}
+                    </span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{t.role}</span>
+                  </div>
+                ))}
+
+                {/* Key metrics detail */}
+                <div style={{ marginTop: 16 }}>
+                  {basket.tickers.map(t => (
+                    t.keyMetrics && Object.keys(t.keyMetrics).length > 1 && (
+                      <div key={t.symbol} style={{ marginBottom: 12 }}>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-gold)', marginBottom: 4 }} className="mono">
+                          {t.symbol} — {t.name}
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                          {Object.entries(t.keyMetrics).filter(([k]) => k !== 'ytd' && k !== 'note').map(([k, v]) => (
+                            <span key={k} style={{
+                              background: 'var(--bg-tertiary)',
+                              padding: '3px 8px',
+                              borderRadius: 4,
+                              fontSize: 11,
+                              color: 'var(--text-secondary)',
+                            }} className="mono">
+                              {k.replace(/([A-Z])/g, ' $1').toLowerCase()}: <span style={{ color: 'var(--text-primary)' }}>{v}</span>
+                            </span>
+                          ))}
+                        </div>
+                        {t.keyMetrics.note && (
+                          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4, fontStyle: 'italic' }}>
+                            {t.keyMetrics.note}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  ))}
+                </div>
+              </div>
+
+              {/* Bull / Bear */}
+              <div className="bull-bear">
+                <div className="bull-side">
+                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-green)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 8 }}>
+                    🐂 Bull Case
+                  </div>
+                  {analysis.bull}
+                </div>
+                <div className="bear-side">
+                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-red)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 8 }}>
+                    🐻 Bear Case
+                  </div>
+                  {analysis.bear}
+                </div>
+              </div>
+
+              {/* Recommendation */}
+              <div className="rec-box">
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-gold)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 6 }}>
+                  📋 Recommendation
+                </div>
+                <div style={{ color: 'var(--text-primary)', lineHeight: 1.7 }}>{analysis.rec}</div>
+              </div>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    function OverviewTab() {
+      const [expanded, setExpanded] = useState(null);
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 20 }}>
+          {/* Summary table */}
+          <div className="card" style={{ marginBottom: 8 }}>
+            <div style={{ padding: '16px 20px' }}>
+              <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <th style={{ textAlign: 'left', padding: '8px 0', borderBottom: '1px solid var(--border)' }}>Basket</th>
+                    <th style={{ textAlign: 'left', padding: '8px 0', borderBottom: '1px solid var(--border)' }}>Conviction</th>
+                    <th style={{ textAlign: 'center', padding: '8px 0', borderBottom: '1px solid var(--border)' }}>YTD</th>
+                    <th style={{ textAlign: 'right', padding: '8px 0', borderBottom: '1px solid var(--border)' }}>Weight</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {DATA.baskets.map(b => (
+                    <tr key={b.id} style={{ cursor: 'pointer', borderBottom: '1px solid #1a1d24' }}
+                        onClick={() => setExpanded(expanded === b.id ? null : b.id)}>
+                      <td style={{ padding: '10px 0', fontWeight: 600 }}>{b.emoji} {b.name}</td>
+                      <td><Stars level={b.conviction} /></td>
+                      <td style={{ textAlign: 'center' }}>{ytdBadge(getYtdStatus(b))}</td>
+                      <td style={{ textAlign: 'right' }} className="mono">
+                        <span style={{ color: 'var(--accent-gold)' }}>{b.targetWeight}%</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>
+                Click any row to expand full bull/bear analysis
+              </div>
+            </div>
+          </div>
+
+          {/* Expanded cards */}
+          {DATA.baskets.map(b => (
+            <BasketCard
+              key={b.id}
+              basket={b}
+              isExpanded={expanded === b.id}
+              onToggle={() => setExpanded(expanded === b.id ? null : b.id)}
+            />
+          ))}
+        </div>
+      );
+    }
+
+    function AllocationTab() {
+      const alloc = DATA.allocation;
+      const tiers = [
+        { label: 'Tier 1 — Core Conviction', weight: alloc.tier1_core.weight, color: 'var(--accent-green)', items: [
+          { name: 'Defense (RTX, XAR, KTOS)', weight: 15, action: 'ADD' },
+          { name: 'Grid/Power Infra (PWR, ETN)', weight: 10, action: 'HOLD' },
+          { name: 'AI Physical (VRT, ANET)', weight: 10, action: 'HOLD' },
+          { name: 'Copper/Materials (FCX, CCJ)', weight: 10, action: 'WAIT' },
+        ]},
+        { label: 'Tier 2 — Rotation', weight: alloc.tier2_rotation.weight, color: 'var(--accent-blue)', items: [
+          { name: 'Power Gen Pullback (VST, CEG)', weight: 10, action: 'BUY DIP' },
+          { name: 'Industrial Capex (URI, CAT)', weight: 10, action: 'ADD' },
+        ]},
+        { label: 'Tier 3 — Convex Optionality', weight: alloc.tier3_convex.weight, color: 'var(--accent-purple)', items: [
+          { name: 'Uranium (CCJ / URA)', weight: 5, action: 'HOLD' },
+          { name: 'Energy Hedge (XLE)', weight: 5, action: 'HOLD' },
+        ]},
+        { label: 'Tier 4 — Dry Powder', weight: alloc.tier4_dryPowder.weight, color: 'var(--text-muted)', items: [
+          { name: 'Short-duration Treasuries / MMF', weight: 25, action: 'STRATEGIC' },
+        ]},
+      ];
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 20 }}>
+          {/* Bar chart */}
+          <div className="card">
+            <div style={{ padding: 20 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 16 }}>Portfolio Allocation</div>
+              <div style={{ display: 'flex', height: 28, borderRadius: 6, overflow: 'hidden', gap: 2 }}>
+                {tiers.map((t, i) => (
+                  <div key={i} style={{
+                    width: `${t.weight}%`,
+                    background: t.color,
+                    opacity: 0.7,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: '#000',
+                  }}>
+                    {t.weight}%
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 16, marginTop: 8, flexWrap: 'wrap' }}>
+                {tiers.map((t, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-muted)' }}>
+                    <div style={{ width: 8, height: 8, borderRadius: 2, background: t.color, opacity: 0.7 }}></div>
+                    {t.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Tier details */}
+          {tiers.map((tier, i) => (
+            <div className="card" key={i}>
+              <div style={{ padding: 20 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: tier.color, marginBottom: 12 }}>{tier.label}</div>
+                {tier.items.map((item, j) => (
+                  <div key={j} style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '8px 0',
+                    borderBottom: j < tier.items.length - 1 ? '1px solid #1a1d24' : 'none',
+                  }}>
+                    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{item.name}</span>
+                    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                      <span className="mono" style={{ fontSize: 12, color: 'var(--text-primary)' }}>{item.weight}%</span>
+                      <Badge type={item.action === 'ADD' || item.action === 'BUY DIP' ? 'green' : item.action === 'WAIT' ? 'yellow' : 'blue'}>
+                        {item.action}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* Kill switches */}
+          <div style={{ marginTop: 8 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-red)', marginBottom: 12 }}>
+              ⚠️ Kill Switch Triggers — Raise Cash If:
+            </div>
+            {alloc.killSwitches.map((ks, i) => (
+              <div className="kill-switch" key={i}>• {ks}</div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function CheckInsTab() {
+      return (
+        <div style={{ paddingTop: 20 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 20 }}>Check-In History</div>
+          {DATA.checkIns.map((ci, i) => (
+            <div className="checkin" key={i}>
+              <div className="checkin-date">{ci.date}</div>
+              <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>{ci.title}</div>
+
+              {/* Macro snapshot */}
+              <div className="card" style={{ marginBottom: 12 }}>
+                <div style={{ padding: 16 }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                    Macro Snapshot
+                  </div>
+                  {Object.entries(ci.macroSnapshot).map(([k, v]) => (
+                    <div key={k} style={{ marginBottom: 6, fontSize: 13 }}>
+                      <span style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'capitalize' }} className="mono">
+                        {k.replace(/([A-Z])/g, ' $1')}:
+                      </span>{' '}
+                      <span style={{ color: 'var(--text-secondary)' }}>{v}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key events */}
+              <div className="card" style={{ marginBottom: 12 }}>
+                <div style={{ padding: 16 }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-orange)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                    Key Events
+                  </div>
+                  {ci.keyEvents.map((e, j) => (
+                    <div key={j} style={{ padding: '6px 0', borderBottom: j < ci.keyEvents.length - 1 ? '1px solid #1a1d24' : 'none', fontSize: 13, color: 'var(--text-secondary)' }}>
+                      • {e}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Conviction changes */}
+              <div className="card">
+                <div style={{ padding: 16 }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-gold)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                    Conviction Changes
+                  </div>
+                  {ci.convictionChanges.map((cc, j) => (
+                    <div key={j} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: j < ci.convictionChanges.length - 1 ? '1px solid #1a1d24' : 'none' }}>
+                      <span style={{ fontSize: 16 }}>
+                        {cc.direction === 'up' ? '🔺' : cc.direction === 'down' ? '🔻' : '➡️'}
+                      </span>
+                      <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600 }}>{cc.basket}</span>
+                      <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>— {cc.note}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function MacroTab() {
+      const latest = DATA.checkIns[0];
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 20 }}>
+          <div className="card">
+            <div style={{ padding: 20 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-gold)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                Meta-Thesis Status
+              </div>
+              <div style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.8 }}>
+                The core call — a <strong>capex-driven, supply-constrained, security-focused cycle</strong> — is being{' '}
+                <span style={{ color: 'var(--accent-green)', fontWeight: 700 }}>validated in real-time</span>.
+                Hyperscaler capex nearly doubling to $630-700B. Defense budgets proposed at $1.5T. Copper at all-time highs.
+                Grid infrastructure is the binding constraint. This is <em>not</em> 26 separate trades — it's one macro bet playing out across multiple vectors.
+              </div>
+            </div>
+          </div>
+
+          {latest && Object.entries(latest.macroSnapshot).map(([key, value]) => (
+            <div className="card" key={key}>
+              <div style={{ padding: 16 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', textTransform: 'capitalize', marginBottom: 4 }}>
+                  {key.replace(/([A-Z])/g, ' $1')}
+                </div>
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{value}</div>
+              </div>
+            </div>
+          ))}
+
+          {/* Framework reminder */}
+          <div className="card">
+            <div style={{ padding: 20 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                The 5 Macro Theses
+              </div>
+              {[
+                'Electricity > oil as the bottleneck commodity',
+                'Physical AI > digital AI',
+                'Copper = the new oil',
+                'Global rearmament is secular, not cyclical',
+                'Capex cycle replacing financial engineering era',
+              ].map((thesis, i) => (
+                <div key={i} style={{ padding: '8px 0', fontSize: 14, color: 'var(--text-primary)', borderBottom: i < 4 ? '1px solid #1a1d24' : 'none' }}>
+                  <span style={{ color: 'var(--accent-gold)', marginRight: 8 }} className="mono">{i + 1}.</span>
+                  {thesis}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [tab, setTab] = useState('overview');
+
+      const tabs = [
+        ['overview', '📊 Baskets'],
+        ['allocation', '💰 Allocation'],
+        ['macro', '🌍 Macro'],
+        ['checkins', '📝 Check-Ins'],
+      ];
+
+      return (
+        <div>
+          <div className="header">
+            <div className="container">
+              <h1>26 Trades for 2026</h1>
+              <div className="subtitle">
+                Conviction Tracker · Last updated: <span className="mono">{DATA.meta.lastUpdated}</span>
+              </div>
+              <div className="framework">
+                "{DATA.meta.framework}"
+              </div>
+            </div>
+          </div>
+
+          <div className="container">
+            <div className="nav">
+              {tabs.map(([key, label]) => (
+                <button key={key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {tab === 'overview' && <OverviewTab />}
+            {tab === 'allocation' && <AllocationTab />}
+            {tab === 'macro' && <MacroTab />}
+            {tab === 'checkins' && <CheckInsTab />}
+
+            <div style={{ textAlign: 'center', padding: '40px 0 30px', fontSize: 11, color: 'var(--text-muted)' }}>
+              ⚠️ Not financial advice. All analysis for educational/research purposes. Past performance ≠ future results.
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
