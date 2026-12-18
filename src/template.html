@@ -305,6 +305,11 @@
         bear: "VRT now at 74x trailing PE and $100B+ market cap — any execution stumble gets punished 20%+. Jensen Huang's 'chips reduce cooling' narrative resurfaces periodically. Amazon FCF going negative on capex. VRT 52-wk range $53.60-$264.86 shows extreme volatility. Consensus PT $263 — stock already there.",
         rec: "VRT is magnificent but fully priced at $262 vs $263 consensus PT. Buy ONLY on 15%+ pullbacks. ANET -5% YTD is better risk/reward — networking position durable per Needham ($185 PT). CLS for higher torque at smaller size. Size: 10%. Trim VRT if no pullback by Q1 earnings."
       },
+      ai_lab_proxies: {
+        bull: "Cheapest way to own the labs without buying ANT at ~$2T: Amazon's 14.7% Anthropic stake is ~$298B (~11% of AMZN), Google's 13.7% is ~$278B (~8% of GOOGL), Microsoft's ~24-27% of OpenAI is $204-300B (6-9% of MSFT). Underneath, cloud is re-accelerating: Azure +48%, GCP +103% at 36% margin, AWS +39% at 39% margin, with $560-680B backlogs each. MSFT is -9% YTD at ~22x forward with EPS not flattered by OpenAI marks and still FCF-positive.",
+        bear: "These are the capex spenders, not the physical-constraint winners — the opposite side of the ai_infra/power trades. GOOGL Q3 FCF -$9.1B and an $80B equity raise; AMZN TTM FCF -$42B and interest expense tripled. GOOGL/AMZN headline P/Es (~14x/~20x) are inflated by Anthropic mark-to-market gains; AMZN is ~35x ex-gains (estimate). Lab stakes are 6-11% of market cap, so they barely move the needle. ANT lock-up ~May 2027 and OpenAI IPO pricing are binary events. MSFT carries seat-based SaaS risk and OpenAI is ~11% of its revenue.",
+        rec: "WATCHLIST, 0% weight. If adding: MSFT is the cleanest earnings and cash-flow profile; GOOGL has the best operating momentum but is diluting; AMZN is the most Anthropic leverage with the most balance-sheet strain. Want pure lab exposure? ANT (and OpenAI at IPO) do it directly. Revisit after Q4 prints (late Jan) and the OpenAI S-1."
+      },
       copper: {
         bull: "Copper COMEX $5.65-5.77, LME $12,000/ton — both near ATH. FCX secured Grasberg life-of-resource extension (Feb 18) — removes biggest long-term risk. Q4 EPS beat 68%. CEO Quirk: copper demand doubles by 2040 (AI, EVs, electrification). New leaching tech could add ~140kt at low capex. Bagdad expansion decision mid-2026. COMEX/LME spread narrowing = real demand, not tariff hedging.",
         bear: "FCX at 51% Morningstar premium. Insiders selling (CAO dumped 28% of position at $63). Grasberg still offline until H2 2026 — only 85% by year-end. Seeking Alpha calls FCX overvalued even at current copper prices (8% FCF yield at $5.50 copper, drops to 3% at $4.00). China hard landing = copper collapse.",
@@ -497,6 +502,9 @@
         ]},
         { label: 'Tier 4 — Dry Powder', weight: alloc.tier4_dryPowder.weight, color: 'var(--text-muted)', items: [
           { name: 'Short-duration Treasuries / MMF', weight: 25, action: 'STRATEGIC' },
+        ]},
+        { label: 'Watchlist — Not Allocated', weight: (alloc.watchlist && alloc.watchlist.weight) || 0, color: 'var(--accent-blue)', items: [
+          { name: 'AI Lab Proxies (MSFT, GOOGL, AMZN)', weight: 0, action: 'WATCH' },
         ]},
       ];
 
