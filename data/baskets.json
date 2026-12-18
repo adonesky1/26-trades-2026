@@ -3,7 +3,7 @@
     "title": "26 Trades for 2026 \u2014 Conviction Tracker",
     "description": "Thematic basket tracker with macro conviction analysis. Based on Citrini's framework, adapted for capex supercycle thesis.",
     "author": "Alex",
-    "lastUpdated": "2026-02-26",
+    "lastUpdated": "2026-12-18",
     "framework": "The world is shifting from a liquidity/financialization regime to a physical-constraint/capex regime. Winners own electricity, copper, grid, cooling, and defense production."
   },
   "checkIns": [
@@ -47,6 +47,35 @@
           "basket": "copper",
           "direction": "neutral",
           "note": "Thesis perfect, price extended. Wait for entry."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "New watchlist basket \u2014 AI lab equity proxies (MSFT/GOOGL/AMZN)",
+      "macroSnapshot": {
+        "spx": "Not reviewed this check-in.",
+        "fed": "Not reviewed this check-in.",
+        "hyperscalerCapex": "Accelerating again: AMZN ~$220B 2026, GOOGL $195-205B, MSFT >$50B/qtr. GOOGL and AMZN now FCF-negative \u2014 strongest validator yet for ai_infra/power baskets.",
+        "tariffs": "Not reviewed this check-in.",
+        "risks": "AI-lab marks now drive hyperscaler GAAP EPS; ANT up ~87% from $83 IPO with lock-up ~May 2027; OpenAI IPO H1 2027."
+      },
+      "keyEvents": [
+        "Anthropic IPO'd Nov 19 at $83; closed $155.07 today (~$2.07T), joins Nasdaq-100 Dec 21.",
+        "Amazon owns 14.7% of Anthropic (23.8% if notes convert), Google 13.7%, all non-voting.",
+        "Microsoft owns ~24-27% of OpenAI; OpenAI last marked $852B, targeting H1 2027 IPO.",
+        "Q3 2026: Azure +48%, GCP +103%, AWS +39%."
+      ],
+      "convictionChanges": [
+        {
+          "basket": "ai_lab_proxies",
+          "direction": "neutral",
+          "note": "Added at 3/5, 0% weight. MSFT cleanest (FCF+, unflattered EPS, -9% YTD); GOOGL/AMZN headline P/Es overstated by Anthropic marks."
+        },
+        {
+          "basket": "ai_infra",
+          "direction": "up",
+          "note": "Hyperscalers now borrowing/issuing equity to keep spending \u2014 demand for physical layer confirmed through 2027."
         }
       ]
     }
@@ -498,6 +527,95 @@
           }
         }
       ]
+    },
+    {
+      "id": "ai_lab_proxies",
+      "name": "AI Lab Equity Proxies (Hyperscalers)",
+      "emoji": "\ud83e\uddea",
+      "conviction": 3,
+      "targetWeight": 0,
+      "cyclePosition": "mid-to-late",
+      "thesis": "Own the hyperscalers as cloud businesses plus embedded stakes in the frontier labs: AMZN (~14.7% of Anthropic), GOOGL (~13.7% of Anthropic), MSFT (~24-27% of OpenAI). Cloud is re-accelerating (Azure +48%, GCP +103%, AWS +39%) on $560-680B backlogs. Tension with the meta-thesis: these are the capex SPENDERS whose FCF funds the physical-layer baskets. Watchlist only until a check-in sets a weight.",
+      "thesisValidators": [
+        "Cloud growth stays >30% with segment margins holding (CONFIRMED Q3 2026: Azure +48%, GCP +103% at 36% margin, AWS +39% at 39% margin)",
+        "ANT holds or rises after the ~May 2027 lock-up expiry",
+        "OpenAI IPOs (targeting H1 2027) above the $852B private mark",
+        "Capex converts to revenue: backlog keeps growing faster than capex"
+      ],
+      "thesisInvalidators": [
+        "Free cash flow stays negative into 2027 while capex guides up again (GOOGL Q3 FCF -$9.1B; AMZN TTM FCF -$42B)",
+        "More equity issuance to fund capex (GOOGL $80B raise in June 2026)",
+        "OpenAI IPO prices at a down round vs $852B",
+        "AI agents erode seat-based software (hits MSFT's Office/Dynamics hardest)",
+        "Lab customer concentration bites (OpenAI = ~11% of MSFT revenue)"
+      ],
+      "tickers": [
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft",
+          "role": "OpenAI look-through + Azure; cleanest earnings of the three",
+          "conviction": "medium-high",
+          "priceEntries": [
+            {
+              "date": "2026-12-18",
+              "price": 441.5
+            }
+          ],
+          "keyMetrics": {
+            "ytd": "-8.7%",
+            "fwdPE": "~22x (FY Jun-2027 EPS ~$20.09)",
+            "azure": "+48% to $33.2B (Q1 FY27)",
+            "rpo": "$677B commercial",
+            "fcfQuarter": "+$18.6B (down ~27% YoY)",
+            "capex": "$45.2B incl. leases; Q2 guide >$50B",
+            "labStake": "~24-27% of OpenAI = ~$204B at $852B mark, ~$300B at $1.25T IPO talk (6-9% of mkt cap, $28-40/sh)",
+            "earningsQuality": "Equity-method; OpenAI only added $272M gain last qtr, so P/E is NOT flattered",
+            "risks": "OpenAI ~11% of revenue; seat-based SaaS exposure (short-SaaS thesis)",
+            "note": "Only one of the three still FCF-positive. Cheapest vs its own 3Y avg P/E (~30x)."
+          }
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet",
+          "role": "Anthropic look-through + GCP/TPUs + Search",
+          "conviction": "medium",
+          "priceEntries": [
+            {
+              "date": "2026-12-18",
+              "price": 282.49
+            }
+          ],
+          "keyMetrics": {
+            "fwdPE": "~14x headline (2026 EPS ~$19.62) \u2014 inflated by mark-to-market gains ($37.7B in Q1 alone); core multiple is materially higher",
+            "gcp": "+103% to $30.7B, 36.2% margin, ~$560B backlog",
+            "search": "+12%; query growth highest in 5 yrs",
+            "capex": "2026 guide $195-205B; Q3 FCF -$9.1B",
+            "dilution": "$80B equity raise announced Jun 2026 (incl. Berkshire $10B)",
+            "labStake": "13.7% of Anthropic = ~$278B at ANT $155 (~8% of mkt cap, ~$23/sh); also holds SpaceX",
+            "note": "Best operating momentum; worst cash-flow trend. Selling stock to fund capex."
+          }
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon",
+          "role": "Biggest Anthropic look-through + AWS/Trainium",
+          "conviction": "medium",
+          "priceEntries": [
+            {
+              "date": "2026-12-18",
+              "price": 264.38
+            }
+          ],
+          "keyMetrics": {
+            "fwdPE": "~20x headline (2026 EPS ~$12.83); est. ~35x ex Anthropic gains (Claude est: strips ~$70B pre-tax Q1+Q2 gains)",
+            "aws": "+39% to $46.0B, 38.7% margin, $578B backlog; CEO projects >40% in 2027-28",
+            "capex": "~$220B 2026, 'meaningfully' higher 2027",
+            "fcfTTM": "-$42.4B; interest expense 3x YoY",
+            "labStake": "14.7% of Anthropic = ~$298B at ANT $155 (~11% of mkt cap, ~$28/sh); up to 23.8% if notes convert; also ~$50B into OpenAI's Mar-2026 round",
+            "note": "Most leverage to Anthropic, most balance-sheet strain. Q4 2026 will book a large IPO mark \u2014 ignore it in valuation."
+          }
+        }
+      ]
     }
   ],
   "allocation": {
@@ -533,7 +651,15 @@
       "Copper breaks below $4.50/lb",
       "Defense budget actually gets cut",
       "10Y Treasury spikes above 5.5%",
-      "VRT book-to-bill drops below 1.5x"
-    ]
+      "VRT book-to-bill drops below 1.5x",
+      "Anthropic (ANT) breaks below $111 support / post-lock-up selloff (watchlist basket)",
+      "OpenAI IPO prices below $852B private mark (watchlist basket)"
+    ],
+    "watchlist": {
+      "weight": 0,
+      "baskets": [
+        "ai_lab_proxies"
+      ]
+    }
   }
 }
